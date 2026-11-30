@@ -3,10 +3,11 @@ interface Props {
   minValue: number;
   maxValue: number;
   currentValue: number;
+  suffix?: string;
   isSmall?: boolean;
 }
 
-const { minValue, maxValue, currentValue, isSmall } = Astro.props;
+const { minValue, maxValue, currentValue, isSmall, suffix = '' } = Astro.props;
 const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 100}%`;
 ---
 
@@ -20,7 +21,7 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
     aria-valuenow={currentValue}
   >
     <div class="progress__fill"></div>
-    <span class="progress__label" data-label>{currentValue}</span>
+    <span class="progress__label" data-label>{currentValue}{suffix}</span>
   </div>
 </div>
 
@@ -36,6 +37,7 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
         var(--foreground);
       background-position: center right;
       block-size: 1.5rem;
+      position: relative;
       &--small {
         block-size: 0.655rem;
       }
@@ -44,22 +46,23 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
       background-color: var(--foreground);
       block-size: 100%;
       inline-size: clamp(0%, var(--value, 0%), 100%);
-    }
-    &__label {
-      left: clamp(0%, var(--value, 0%), 100%);
-      margin-inline-start: -2.5ch;
       position: relative;
-      top: 0.5ch;
-      @include label;
-      &::before {
+      &::after {
         content: '';
         position: absolute;
-        height: 60%;
+        height: calc(100% + 0.5rem);
+        inset-inline-end: 0;
         width: 1px;
-        left: calc(2.5ch - 1px);
-        top: -1.5ch;
         background-color: currentColor;
       }
+    }
+    &__label {
+      @include label;
+      inset-block-start: 0.5rem;
+      position: absolute;
+      inset-inline-start: clamp(0%, var(--value, 0%), 100%);
+      inset-block-start: 2rem;
+      transform: translateX(-50%);
     }
   }
 </style>
