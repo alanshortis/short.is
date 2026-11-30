@@ -1,0 +1,65 @@
+---
+interface Props {
+  minValue: number;
+  maxValue: number;
+  currentValue: number;
+  label: string;
+  isSmall?: boolean;
+}
+
+const { minValue, maxValue, currentValue, label, isSmall } = Astro.props;
+---
+
+<div class="progress">
+  <div
+    class:list={['progress__outer', { 'progress__outer--small': isSmall }]}
+    role="progressbar"
+    aria-label={label}
+    aria-valuemin={minValue}
+    aria-valuemax={maxValue}
+    aria-valuenow={currentValue}
+  >
+    <div class="progress__fill"></div>
+  </div>
+  <span class="progress__label">{label}</span>
+</div>
+
+<style lang="scss" define:vars={{ value: `${((currentValue - minValue) / (maxValue - minValue)) * 100}%` }}>
+  @use '../../styles/mixins' as *;
+
+  .progress {
+    margin-block: var(--space--large);
+    &__outer {
+      background:
+        linear-gradient(90deg, var(--background) calc(3px - 1px), transparent 1%) center / 3px 3px,
+        linear-gradient(var(--background) calc(3px - 1px), transparent 1%) center / 3px 3px,
+        var(--foreground);
+      background-position: center right;
+      block-size: 1.5rem;
+      &--small {
+        block-size: 0.655rem;
+      }
+    }
+    &__fill {
+      background-color: var(--foreground);
+      block-size: 100%;
+      inline-size: clamp(0%, var(--value, 0%), 100%);
+    }
+    &__label {
+      left: clamp(0%, var(--value, 0%), 100%);
+      margin-inline-start: -2.5ch;
+      position: relative;
+      top: 0.5ch;
+      @include label;
+      &::before {
+        content: '';
+        position: absolute;
+        height: 60%;
+        width: 1px;
+        left: calc(2.5ch - 1px);
+        top: -1.5ch;
+        background-color: currentColor;
+      }
+    }
+  }
+</style>
