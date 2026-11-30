@@ -3,28 +3,28 @@ interface Props {
   minValue: number;
   maxValue: number;
   currentValue: number;
-  label: string;
   isSmall?: boolean;
 }
 
-const { minValue, maxValue, currentValue, label, isSmall } = Astro.props;
+const { minValue, maxValue, currentValue, isSmall } = Astro.props;
+const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 100}%`;
 ---
 
 <div class="progress">
   <div
     class:list={['progress__outer', { 'progress__outer--small': isSmall }]}
+    style={{ '--value': initialPercent }}
     role="progressbar"
-    aria-label={label}
     aria-valuemin={minValue}
     aria-valuemax={maxValue}
     aria-valuenow={currentValue}
   >
     <div class="progress__fill"></div>
+    <span class="progress__label" data-label>{currentValue}</span>
   </div>
-  <span class="progress__label">{label}</span>
 </div>
 
-<style lang="scss" define:vars={{ value: `${((currentValue - minValue) / (maxValue - minValue)) * 100}%` }}>
+<style lang="scss">
   @use '../../styles/mixins' as *;
 
   .progress {
