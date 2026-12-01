@@ -13,3 +13,5 @@ export { default as PostDate } from './PostDate.astro';
 export { default as PhotoLightboxProvider } from './PhotoLightboxProvider.astro';
 export { default as SchemeToggle } from './SchemeToggle.astro';
 export { default as YearNav } from './YearNav.astro';
+
+export { setProgress, ProgressBar } from './ProgressBar';
