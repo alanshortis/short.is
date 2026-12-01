@@ -3,11 +3,10 @@ interface Props {
   minValue: number;
   maxValue: number;
   currentValue: number;
-  suffix?: string;
   isSmall?: boolean;
 }
 
-const { minValue, maxValue, currentValue, isSmall, suffix = '' } = Astro.props;
+const { minValue, maxValue, currentValue, isSmall } = Astro.props;
 const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 100}%`;
 ---
 
@@ -21,7 +20,7 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
     aria-valuenow={currentValue}
   >
     <div class="progress__fill"></div>
-    <span class="progress__label" data-label>{currentValue}{suffix}</span>
+    <span class="progress__label" data-label>{currentValue}</span>
   </div>
 </div>
 
@@ -52,7 +51,7 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
         position: absolute;
         height: calc(100% + 0.5rem);
         inset-inline-end: 0;
-        width: 1px;
+        width: 2px;
         background-color: currentColor;
       }
     }
