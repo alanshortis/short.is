@@ -22,7 +22,7 @@ import { ProgressBar } from '../';
 
       this.unsubscribe = subscribe(time => {
         const value = time.hours * 10 + time.minutes / 10;
-        setProgress(bar, { value });
+        setProgress(bar, { value, min: 0.0, max: 99.9 }, n => `${n.toFixed(1)}%`);
       });
     }
 
