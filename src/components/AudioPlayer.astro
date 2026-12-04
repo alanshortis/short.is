@@ -1,0 +1,104 @@
+---
+import { ProgressBar } from './';
+---
+
+<audio-player class="audio">
+  <audio src="stall.mp3"></audio>
+  <ProgressBar minValue={0} currentValue={0} maxValue={0} isSmall />
+  <button class="audio__control" type="button">play</button>
+</audio-player>
+
+<script>
+  import { setProgress } from './';
+
+  class AudioPlayer extends HTMLElement {
+    private audio: HTMLAudioElement | null = null;
+    private abortController: AbortController | null = null;
+
+    formatTime(seconds: number) {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    connectedCallback() {
+      this.audio = this.querySelector<HTMLAudioElement>('audio')!;
+      const audio = this.audio;
+
+      this.abortController?.abort();
+      this.abortController = new AbortController();
+      const { signal } = this.abortController;
+
+      const progressBar = this.querySelector<HTMLElement>('[role="progressbar"]');
+      const control = this.querySelector('button');
+
+      if (!audio || !control || !progressBar) return;
+
+      setProgress(progressBar, { value: audio.currentTime, max: audio.duration, min: 0 }, n =>
+        this.formatTime(n)
+      );
+
+      audio.addEventListener(
+        'timeupdate',
+        () => {
+          setProgress(progressBar, { value: audio.currentTime, max: audio.duration, min: 0 }, n =>
+            this.formatTime(n)
+          );
+        },
+        { signal }
+      );
+
+      control.addEventListener(
+        'click',
+        () => {
+          if (audio.paused || audio.ended) {
+            audio.play();
+          } else {
+            audio.pause();
+          }
+        },
+        { signal }
+      );
+
+      audio.addEventListener(
+        'play',
+        () => {
+          control.textContent = 'pause';
+        },
+        { signal }
+      );
+      audio.addEventListener(
+        'pause',
+        () => {
+          control.textContent = 'play';
+        },
+        { signal }
+      );
+      audio.addEventListener(
+        'ended',
+        () => {
+          control.textContent = 'play';
+        },
+        { signal }
+      );
+    }
+
+    disconnectedCallback() {
+      this.abortController?.abort();
+      this.abortController = null;
+    }
+  }
+
+  customElements.define('audio-player', AudioPlayer);
+</script>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .audio {
+    &__control {
+      @include label;
+    }
+  }
+</style>

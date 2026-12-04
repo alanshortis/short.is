@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/base.astro';
-import { PostBox } from '../../components';
+import { PostBox, AudioPlayer } from '../../components';
 
 const collection = await getCollection('posts');
 const posts = collection.sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate));
@@ -11,6 +11,7 @@ const posts = collection.sort((a, b) => b.data.pubDate.localeCompare(a.data.pubD
   <div class="home">
     <h1 class="vh">Writing</h1>
     <div class="home__posts">
+      <AudioPlayer />
       {
         posts.map((post, idx, postsArray) => (
           <PostBox post={post} isFeatured={idx === 0 && postsArray.length % 2 !== 0} />
