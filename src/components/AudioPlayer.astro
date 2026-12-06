@@ -1,0 +1,173 @@
+---
+import { ProgressBar } from './';
+
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<audio-player class="audio">
+  <audio src={src}></audio>
+  <button data-paused class="audio__control" type="button" aria-label="play"></button>
+  <ProgressBar minValue={0} currentValue={0} maxValue={0} isSmall isInteractive />
+</audio-player>
+
+<script>
+  import { setProgress } from './';
+
+  class AudioPlayer extends HTMLElement {
+    private audio: HTMLAudioElement | null = null;
+    private abortController: AbortController | null = null;
+    private rafId: number | null = null;
+
+    formatTime(seconds: number) {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    connectedCallback() {
+      this.audio = this.querySelector<HTMLAudioElement>('audio')!;
+      const audio = this.audio;
+
+      this.abortController?.abort();
+      this.abortController = new AbortController();
+      const { signal } = this.abortController;
+
+      const progressBar = this.querySelector<HTMLElement>('[role="progressbar"]');
+      const control = this.querySelector('button');
+
+      if (!audio || !control || !progressBar) return;
+
+      const syncProgress = () => {
+        setProgress(progressBar, { value: audio.currentTime, max: audio.duration, min: 0 }, n =>
+          this.formatTime(n)
+        );
+      };
+
+      const tick = () => {
+        syncProgress();
+        if (!audio.paused && !audio.ended) {
+          this.rafId = requestAnimationFrame(tick);
+        } else {
+          this.rafId = null;
+        }
+      };
+
+      const startLoop = () => {
+        if (this.rafId !== null) return;
+        this.rafId = requestAnimationFrame(tick);
+      };
+
+      const stopLoop = () => {
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        syncProgress();
+      };
+
+      const controlConfig = {
+        play: { label: 'pause', run: startLoop },
+        pause: { label: 'play', run: stopLoop },
+        ended: { label: 'play', run: stopLoop },
+      } as const;
+
+      const handleControl = (state: keyof typeof controlConfig) => {
+        const { label, run } = controlConfig[state];
+        control.setAttribute('aria-label', label);
+        run();
+      };
+
+      signal.addEventListener('abort', () => {
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      });
+
+      syncProgress();
+
+      control.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()), { signal });
+      audio.addEventListener('timeupdate', () => syncProgress(), { signal });
+      audio.addEventListener('play', () => handleControl('play'), { signal });
+      audio.addEventListener('pause', () => handleControl('pause'), { signal });
+      audio.addEventListener('ended', () => handleControl('ended'), { signal });
+
+      progressBar.addEventListener(
+        'click',
+        event => {
+          if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+          const { left, width } = progressBar.getBoundingClientRect();
+          if (width <= 0) return;
+
+          const ratio = Math.min(1, Math.max(0, (event.clientX - left) / width));
+          audio.currentTime = ratio * audio.duration;
+          syncProgress();
+        },
+        { signal }
+      );
+    }
+
+    disconnectedCallback() {
+      this.abortController?.abort();
+      this.abortController = null;
+    }
+  }
+
+  customElements.define('audio-player', AudioPlayer);
+</script>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .audio {
+    align-items: center;
+    display: flex;
+    gap: var(--space);
+    margin-inline: var(--space);
+    &__control {
+      @include label;
+      align-items: center;
+      aspect-ratio: 1;
+      border: 1px solid var(--divider);
+      border-radius: 50%;
+      display: flex;
+      gap: 0.25rem;
+      justify-content: center;
+      margin-block-end: 1.5rem;
+      margin-inline-end: auto;
+      transition: border-color 0.2s;
+      width: 3rem;
+      &:hover {
+        border-color: currentColor;
+      }
+      &[aria-label='play'] {
+        &::after {
+          content: '';
+          width: 0px;
+          height: 0px;
+          border: 15px solid transparent;
+          // Deliberately not using logical properties
+          border-bottom-width: 10px;
+          border-top-width: 10px;
+          border-left-color: currentColor;
+          transform: translate(9px);
+        }
+      }
+      &[aria-label='pause'] {
+        &::before,
+        &::after {
+          content: '';
+          width: 0.35rem;
+          height: 1rem;
+          background: currentColor;
+        }
+      }
+    }
+  }
+</style>

@@ -1,3 +1,4 @@
+export { default as AudioPlayer } from './AudioPlayer.astro';
 export { default as CodeBlock } from './CodeBlock.astro';
 export { default as Concerns } from './Concerns.astro';
 export { default as ContentIcon } from './ContentIcon.astro';
