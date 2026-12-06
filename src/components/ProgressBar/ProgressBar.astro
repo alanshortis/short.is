@@ -35,6 +35,7 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
   @use '../../styles/mixins' as *;
 
   .progress {
+    flex: 1;
     &__outer {
       background:
         linear-gradient(90deg, var(--background) calc(3px - 1px), transparent 1%) center / 3px 3px,

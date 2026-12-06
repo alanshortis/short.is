@@ -126,23 +126,47 @@ const { src } = Astro.props;
   @use '../styles/mixins' as *;
 
   .audio {
+    align-items: center;
     display: flex;
-    flex-direction: column;
-    gap: var(--space--small);
+    gap: var(--space);
+    margin-inline: var(--space);
     &__control {
       @include label;
+      align-items: center;
       aspect-ratio: 1;
       border: 1px solid var(--divider);
       border-radius: 50%;
+      display: flex;
+      gap: 0.25rem;
+      justify-content: center;
+      margin-block-end: 1.5rem;
       margin-inline-end: auto;
       transition: border-color 0.2s;
-      width: var(--step-4);
+      width: 3rem;
       &:hover {
         border-color: currentColor;
       }
       &[aria-label='play'] {
+        &::after {
+          content: '';
+          width: 0px;
+          height: 0px;
+          border: 15px solid transparent;
+          // Deliberately not using logical properties
+          border-bottom-width: 10px;
+          border-top-width: 10px;
+          border-left-color: currentColor;
+          transform: translate(9px);
+        }
       }
       &[aria-label='pause'] {
+        &::before,
+        &::after {
+          content: '';
+          width: 0.35rem;
+          height: 1rem;
+          background: currentColor;
+        }
       }
     }
   }
