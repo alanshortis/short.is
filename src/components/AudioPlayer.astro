@@ -1,11 +1,17 @@
 ---
 import { ProgressBar } from './';
+
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
 ---
 
 <audio-player class="audio">
-  <audio src="stall.mp3"></audio>
-  <ProgressBar minValue={0} currentValue={0} maxValue={0} isSmall />
-  <button class="audio__control" type="button">play</button>
+  <audio src={src}></audio>
+  <button data-paused class="audio__control" type="button" aria-label="play"></button>
+  <ProgressBar minValue={0} currentValue={0} maxValue={0} isSmall isInteractive />
 </audio-player>
 
 <script>
@@ -14,6 +20,7 @@ import { ProgressBar } from './';
   class AudioPlayer extends HTMLElement {
     private audio: HTMLAudioElement | null = null;
     private abortController: AbortController | null = null;
+    private rafId: number | null = null;
 
     formatTime(seconds: number) {
       if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -35,50 +42,72 @@ import { ProgressBar } from './';
 
       if (!audio || !control || !progressBar) return;
 
-      setProgress(progressBar, { value: audio.currentTime, max: audio.duration, min: 0 }, n =>
-        this.formatTime(n)
-      );
+      const syncProgress = () => {
+        setProgress(progressBar, { value: audio.currentTime, max: audio.duration, min: 0 }, n =>
+          this.formatTime(n)
+        );
+      };
 
-      audio.addEventListener(
-        'timeupdate',
-        () => {
-          setProgress(progressBar, { value: audio.currentTime, max: audio.duration, min: 0 }, n =>
-            this.formatTime(n)
-          );
-        },
-        { signal }
-      );
+      const tick = () => {
+        syncProgress();
+        if (!audio.paused && !audio.ended) {
+          this.rafId = requestAnimationFrame(tick);
+        } else {
+          this.rafId = null;
+        }
+      };
 
-      control.addEventListener(
+      const startLoop = () => {
+        if (this.rafId !== null) return;
+        this.rafId = requestAnimationFrame(tick);
+      };
+
+      const stopLoop = () => {
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        syncProgress();
+      };
+
+      const controlConfig = {
+        play: { label: 'pause', run: startLoop },
+        pause: { label: 'play', run: stopLoop },
+        ended: { label: 'play', run: stopLoop },
+      } as const;
+
+      const handleControl = (state: keyof typeof controlConfig) => {
+        const { label, run } = controlConfig[state];
+        control.setAttribute('aria-label', label);
+        run();
+      };
+
+      signal.addEventListener('abort', () => {
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      });
+
+      syncProgress();
+
+      control.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()), { signal });
+      audio.addEventListener('timeupdate', () => syncProgress(), { signal });
+      audio.addEventListener('play', () => handleControl('play'), { signal });
+      audio.addEventListener('pause', () => handleControl('pause'), { signal });
+      audio.addEventListener('ended', () => handleControl('ended'), { signal });
+
+      progressBar.addEventListener(
         'click',
-        () => {
-          if (audio.paused || audio.ended) {
-            audio.play();
-          } else {
-            audio.pause();
-          }
-        },
-        { signal }
-      );
+        event => {
+          if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
 
-      audio.addEventListener(
-        'play',
-        () => {
-          control.textContent = 'pause';
-        },
-        { signal }
-      );
-      audio.addEventListener(
-        'pause',
-        () => {
-          control.textContent = 'play';
-        },
-        { signal }
-      );
-      audio.addEventListener(
-        'ended',
-        () => {
-          control.textContent = 'play';
+          const { left, width } = progressBar.getBoundingClientRect();
+          if (width <= 0) return;
+
+          const ratio = Math.min(1, Math.max(0, (event.clientX - left) / width));
+          audio.currentTime = ratio * audio.duration;
+          syncProgress();
         },
         { signal }
       );
@@ -97,8 +126,24 @@ import { ProgressBar } from './';
   @use '../styles/mixins' as *;
 
   .audio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space--small);
     &__control {
       @include label;
+      aspect-ratio: 1;
+      border: 1px solid var(--divider);
+      border-radius: 50%;
+      margin-inline-end: auto;
+      transition: border-color 0.2s;
+      width: var(--step-4);
+      &:hover {
+        border-color: currentColor;
+      }
+      &[aria-label='play'] {
+      }
+      &[aria-label='pause'] {
+      }
     }
   }
 </style>

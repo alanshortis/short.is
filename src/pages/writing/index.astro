@@ -11,7 +11,7 @@ const posts = collection.sort((a, b) => b.data.pubDate.localeCompare(a.data.pubD
   <div class="home">
     <h1 class="vh">Writing</h1>
     <div class="home__posts">
-      <AudioPlayer />
+      <AudioPlayer src="stall.mp3" />
       {
         posts.map((post, idx, postsArray) => (
           <PostBox post={post} isFeatured={idx === 0 && postsArray.length % 2 !== 0} />

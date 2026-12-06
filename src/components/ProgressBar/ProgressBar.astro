@@ -4,15 +4,20 @@ interface Props {
   maxValue: number;
   currentValue: number;
   isSmall?: boolean;
+  isInteractive?: boolean;
 }
 
-const { minValue, maxValue, currentValue, isSmall } = Astro.props;
+const { minValue, maxValue, currentValue, isSmall, isInteractive } = Astro.props;
 const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 100}%`;
 ---
 
 <div class="progress">
   <div
-    class:list={['progress__outer', { 'progress__outer--small': isSmall }]}
+    class:list={[
+      'progress__outer',
+      { 'progress__outer--small': isSmall },
+      { 'progress__outer--interactive': isInteractive },
+    ]}
     style={{ '--value': initialPercent }}
     role="progressbar"
     aria-valuemin={minValue}
@@ -20,7 +25,9 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
     aria-valuenow={currentValue}
   >
     <div class="progress__fill"></div>
-    <span class="progress__label" data-label>{currentValue}</span>
+    <span data-label class:list={['progress__label', { 'progress__label--small': isSmall }]}
+      >{currentValue}</span
+    >
   </div>
 </div>
 
@@ -28,7 +35,6 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
   @use '../../styles/mixins' as *;
 
   .progress {
-    margin-block: var(--space--large);
     &__outer {
       background:
         linear-gradient(90deg, var(--background) calc(3px - 1px), transparent 1%) center / 3px 3px,
@@ -36,9 +42,13 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
         var(--foreground);
       background-position: center right;
       block-size: 1.5rem;
+      margin-block-end: 1.5rem;
       position: relative;
       &--small {
-        block-size: 0.655rem;
+        block-size: 0.75rem;
+      }
+      &--interactive {
+        cursor: pointer;
       }
     }
     &__fill {
@@ -57,11 +67,13 @@ const initialPercent = `${((currentValue - minValue) / (maxValue - minValue)) * 
     }
     &__label {
       @include label;
-      inset-block-start: 0.5rem;
       position: absolute;
       inset-inline-start: clamp(0%, var(--value, 0%), 100%);
       inset-block-start: 2rem;
       transform: translateX(-50%);
+      &--small {
+        inset-block-start: 1.5rem;
+      }
     }
   }
 </style>
