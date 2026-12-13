@@ -131,13 +131,13 @@ export const photographyData: PhotoYear[] = [
           'Looking down on a football pitch, floodlit at night between a busy road and a river. A city skyline is in the far distance',
       },
       {
-        name: '20261005-171247',
-        location: 'Union Creek',
+        name: '20261007-175815',
+        location: 'Haceta Head',
         camera: Camera.M10D,
         lens: Lens.Zeiss50,
         ratio: Ratio.L35,
         altText:
-          'A small cabin with a very blue ice machine against the wall. Cables, pipes, and electricity meters are attached to the wall and a picnic bench sits in the foreground',
+          'A bridge appearing from a cliff edge, covered in trees, crossing a beach with standing water casting a relfection',
       },
       {
         name: '20261014-131616',
@@ -158,13 +158,13 @@ export const photographyData: PhotoYear[] = [
           'A well lit coin laundry sits behind a car park. In the misty background there are cars and other buildings bareful visible',
       },
       {
-        name: '20261007-175815',
-        location: 'Haceta Head',
+        name: '20261012-144813',
+        location: 'Seattle',
         camera: Camera.M10D,
         lens: Lens.Zeiss50,
         ratio: Ratio.L35,
         altText:
-          'A bridge appearing from a cliff edge, covered in trees, crossing a beach with standing water casting a relfection',
+          'Two people in silhouette, one taking a photo of the other, stand before a large window with a large body of water beyond',
       },
       {
         name: '20261008-133111',
@@ -174,24 +174,6 @@ export const photographyData: PhotoYear[] = [
         ratio: Ratio.P35,
         altText:
           'A sign for a road side convinience store that reads "HAMLEY QUICK STOP Cafe MARKET GAS" and a U-Haul sign below, beside a recently mowed lawn in the foreground with builds and gas storage in the background',
-      },
-      {
-        name: '20261015-080717',
-        location: 'Portland',
-        camera: Camera.M10D,
-        lens: Lens.Zeiss50,
-        ratio: Ratio.L35,
-        altText:
-          'A concerete parking garage with a green awning that reads "AUDITORIUM PARK" warm morning light casts a shadow across the building and the pavement in the foreground',
-      },
-      {
-        name: '20261012-144813',
-        location: 'Seattle',
-        camera: Camera.M10D,
-        lens: Lens.Zeiss50,
-        ratio: Ratio.L35,
-        altText:
-          'Two people in silhouette, one taking a photo of the other, stand before a large window with a large body of water beyond',
       },
       {
         name: '20260104-152442',
@@ -221,15 +203,6 @@ export const photographyData: PhotoYear[] = [
           'Looking through the door of a mechanic, with tools and a lift visible. There is a 90s Chevy Blazer inside, under a neon "BUD LIGHT" sight',
       },
       {
-        name: '20261016-104546',
-        location: 'Portland',
-        camera: Camera.M10D,
-        lens: Lens.Zeiss50,
-        ratio: Ratio.P35,
-        altText:
-          'Thee floor-to-ceiling windows, their dividers casing shadows across the floor and the wall. A brick building is just about visible outside',
-      },
-      {
         name: '20261014-081500',
         location: 'Yakima',
         camera: Camera.M10D,
@@ -239,12 +212,13 @@ export const photographyData: PhotoYear[] = [
           'Three tree covered hills in the distance, seen through the windscreen of a moving car. The navifation, steering wheel, and hands of the driver are out of focus in the foreground',
       },
       {
-        name: '20261013-164446',
-        location: 'Wenatchee',
+        name: '20261016-104546',
+        location: 'Portland',
         camera: Camera.M10D,
         lens: Lens.Zeiss50,
-        ratio: Ratio.L35,
-        altText: 'Looking down a road across to some contoured mountains in the high desert',
+        ratio: Ratio.P35,
+        altText:
+          'Thee floor-to-ceiling windows, their dividers casing shadows across the floor and the wall. A brick building is just about visible outside',
       },
       {
         name: '20260104-200425',
@@ -290,15 +264,6 @@ export const photographyData: PhotoYear[] = [
         ratio: Ratio.L35,
         altText:
           'A clean, empty hallway beside some stairs and elevators. A man is half way up a flight of stairs and woman sits alone, both are using their phones',
-      },
-      {
-        name: '20261006-185432',
-        location: 'Crescent City',
-        camera: Camera.M10D,
-        lens: Lens.Zeiss50,
-        ratio: Ratio.L35,
-        altText:
-          'Looking across a bay at a building partially shrouded in rock. A tree covered hillside is in the background, mostly hidden by fog',
       },
       {
         name: '20261027-200952',
