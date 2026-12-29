@@ -3,6 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { postSchema } from './content/post-schema';
 import { Camera, Lens, Film, Ratio, photographyData } from './content/photography';
+import { readingItems } from './content/reading';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/posts' }),
@@ -28,7 +29,22 @@ const photography = defineCollection({
     }),
 });
 
+const reading = defineCollection({
+  loader: async () => [{ id: 'reading', items: readingItems }],
+  schema: () =>
+    z.object({
+      items: z.array(
+        z.object({
+          slug: z.url(),
+          title: z.string(),
+          author: z.string(),
+        })
+      ),
+    }),
+});
+
 export const collections = {
   posts,
   photography,
+  reading,
 };

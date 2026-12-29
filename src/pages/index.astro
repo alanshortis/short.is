@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/base.astro';
-import { PostBox } from '../components';
+import { PostBox, ReadingList } from '../components';
 import { photographyData } from '../content/photography';
 
 const S3 = import.meta.env.S3;
@@ -13,7 +13,7 @@ const latestPosts = collection
 
 const [featuredPhoto] = photographyData
   .flatMap(year => year.photos)
-  .filter(photo => photo.name === '20261029-111258');
+  .filter(photo => photo.name === '20260104-200425');
 ---
 
 <Base pageTitle="Alan Shortis" description="Alan Shortis. Web Engineer and photographer">
@@ -38,6 +38,7 @@ const [featuredPhoto] = photographyData
       </div>
       <a href="/writing" class="home__link">More writing &rarr;</a>
     </section>
+    <ReadingList />
   </div>
 </Base>
 
