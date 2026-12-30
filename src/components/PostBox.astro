@@ -26,18 +26,14 @@ const { post, isFeatured, isRelated } = Astro.props;
 
   .article {
     @include hatching(0em);
-    &--featured {
-      @include small-min {
-        &:first-child {
-          grid-column: span 2;
-        }
-      }
-    }
     &--related {
       margin-block-start: var(--space--large);
       span {
         @include label;
       }
+    }
+    &--featured {
+      grid-column: 1 / -1;
     }
     &__item {
       background-color: var(--background);
