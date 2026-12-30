@@ -6,6 +6,16 @@ interface ArticlesOrBooksOrWhatever {
 
 export const readingItems: Array<ArticlesOrBooksOrWhatever> = [
   {
+    slug: 'https://xkcd.com/3338/',
+    title: 'Internet Friends',
+    author: 'Randall Munroe, xkcd',
+  },
+  {
+    slug: 'https://henry.codes/writing/a-website-to-destroy-all-websites/',
+    title: 'A website to destroy all websites',
+    author: 'Henry Desroches',
+  },
+  {
     slug: 'https://www.terrygodier.com/the-last-quiet-thing',
     title: 'The Last Quiet Thing',
     author: 'Terry Godier',
