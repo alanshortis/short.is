@@ -102,19 +102,34 @@ const segmentAngle = isDecimal ? '36deg' : '30deg';
     --indicator-color: light-dark(var(--light), hsl(175, 100, 49));
     --seconds-color: light-dark(var(--accent), hsl(175, 0, 49));
     --day-color: light-dark(var(--light), hsl(175, 0, 49));
-    &--complication {
-      --clock-size: 70px;
-      --dash-size: 7px;
-      --center-size: 7px;
-      --segment-width: 2px;
-      --margin-block: 0;
-    }
+
     margin-block: var(--margin-block);
     display: flex;
     justify-content: center;
     position: relative;
     color: var(--light);
     font-family: Helvetica, Arial, sans-serif;
+
+    &--complication {
+      --clock-size: 70px;
+      --dash-size: 7px;
+      --center-size: 7px;
+      --segment-width: 2px;
+      --margin-block: 0;
+
+      .clock__hand {
+        &--minutes {
+          width: 3px;
+          left: calc(50% - 1.5px);
+        }
+        &--hours {
+          width: 5px;
+          left: calc(50% - 2.5px);
+          height: calc(50% - 12px);
+        }
+      }
+    }
+
     &__day {
       border: 2px solid var(--day-color);
       color: var(--day-color);
@@ -229,19 +244,6 @@ const segmentAngle = isDecimal ? '36deg' : '30deg';
         transform-origin: bottom;
         left: calc(50% - 3.5px);
         height: calc(50% - 40px);
-      }
-    }
-    &--complication {
-      .clock__hand {
-        &--minutes {
-          width: 3px;
-          left: calc(50% - 1.5px);
-        }
-        &--hours {
-          width: 5px;
-          left: calc(50% - 2.5px);
-          height: calc(50% - 12px);
-        }
       }
     }
   }
