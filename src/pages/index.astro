@@ -5,10 +5,11 @@ import { PostBox, ReadingList } from '../components';
 import { photographyData } from '../content/photography';
 
 const S3 = import.meta.env.S3;
-const RECENT_WRITING_COUNT = 4;
+const RECENT_WRITING_COUNT = 2;
 const collection = await getCollection('posts');
-const latestPosts = collection
+const featuredPosts = collection
   .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate))
+  .filter(post => post.data.isFeatured)
   .slice(0, RECENT_WRITING_COUNT);
 
 const [featuredPhoto] = photographyData
@@ -34,7 +35,7 @@ const [featuredPhoto] = photographyData
     </div>
     <section>
       <div class="home__posts">
-        {latestPosts.map((post, idx) => <PostBox post={post} />)}
+        {featuredPosts.map((post, idx) => <PostBox post={post} />)}
       </div>
       <a href="/writing" class="home__link">More writing &rarr;</a>
     </section>

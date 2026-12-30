@@ -4,7 +4,6 @@ export const postSchema = z.object({
   title: z.string(),
   description: z.string(),
   pubDate: z.string(),
-  relatedPostSlug: z.string().optional(),
   icon: z.enum([
     'ai',
     'css-env',
@@ -25,6 +24,8 @@ export const postSchema = z.object({
     'website',
     'z-index',
   ]),
+  relatedPostSlug: z.string().optional(),
+  isFeatured: z.boolean().optional(),
   showAgeWarning: z.boolean().optional(),
   hasPhotoGallery: z.boolean().optional(),
 });
