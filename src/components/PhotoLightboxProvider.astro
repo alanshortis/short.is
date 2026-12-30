@@ -225,10 +225,10 @@ const S3 = import.meta.env.S3;
     overflow: hidden;
     overscroll-behavior: contain;
     width: 100dvw;
+    @include backdrop;
     @include should-animate {
       transition: opacity 200ms ease;
     }
-    @include backdrop;
     &::after {
       animation: pulse 1s ease-in-out infinite;
       aspect-ratio: 1;
@@ -278,8 +278,8 @@ const S3 = import.meta.env.S3;
       padding-inline: var(--space);
       position: absolute;
       z-index: 2;
-      @include backdrop;
       @include label;
+      @include backdrop;
       &:disabled {
         opacity: 0.3;
         pointer-events: none;
